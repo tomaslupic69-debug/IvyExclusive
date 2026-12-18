@@ -1,0 +1,108 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IvyExclusive</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #ffffff;
+    font-family: Arial, sans-serif;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.frame {
+    width: 90%;
+    max-width: 430px;
+    min-height: 280px;
+    border: 2px solid #00aff0;
+    border-radius: 12px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 20px;
+}
+
+h1 {
+    color: #00aff0;
+    font-size: 30px;
+    font-weight: 700;
+    margin-bottom: 45px;
+    letter-spacing: -1px;
+}
+
+.question {
+    color: #222222;
+    font-size: 21px;
+    font-weight: 600;
+    margin-bottom: 28px;
+}
+
+.buttons {
+    display: flex;
+    gap: 15px;
+    width: 100%;
+    max-width: 280px;
+}
+
+button {
+    flex: 1;
+    padding: 14px;
+    border-radius: 7px;
+    border: 2px solid #00aff0;
+    background: #00aff0;
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+button:hover {
+    background: #008fc7;
+    border-color: #008fc7;
+}
+
+button.no {
+    background: white;
+    color: #00aff0;
+}
+
+button.no:hover {
+    background: #f0faff;
+}
+</style>
+</head>
+
+<body>
+
+<div class="frame">
+    <h1>IvyExclusive</h1>
+
+    <div class="question">Are you 18+?</div>
+
+    <div class="buttons">
+        <button onclick="window.location.href='https://t.me/IvyExclusive1'">
+            YES
+        </button>
+
+        <button class="no" onclick="window.location.href='about:blank'">
+            NO
+        </button>
+    </div>
+</div>
+
+</body>
+</html>
