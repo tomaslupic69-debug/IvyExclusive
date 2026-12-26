@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IvyExclusive</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #ffffff;
+    font-family: Arial, sans-serif;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.frame {
+    width: 90%;
+    max-width: 430px;
+    min-height: 280px;
+    border: 2px solid #00aff0;
+    border-radius: 12px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 20px;
+    text-align: center;
+}
+
+.frame[hidden] {
+    display: none;
+}
+
+h1 {
+    color: #00aff0;
+    font-size: 30px;
+    font-weight: 700;
+    margin-bottom: 45px;
+    letter-spacing: -1px;
+}
+
+.question {
+    color: #222222;
+    font-size: 21px;
+    font-weight: 600;
+    margin-bottom: 28px;
+}
+
+.buttons {
+    display: flex;
+    gap: 15px;
+    width: 100%;
+    max-width: 280px;
+}
+
+button,
+.open-btn {
+    flex: 1;
+    padding: 14px;
+    border-radius: 7px;
+    border: 2px solid #00aff0;
+    background: #00aff0;
+    color: white;
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: bold;
+    text-decoration: none;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+button:hover,
+.open-btn:hover {
+    background: #008fc7;
+    border-color: #008fc7;
+}
+
+button.no {
+    background: white;
+    color: #00aff0;
+}
+
+button.no:hover {
+    background: #f0faff;
+}
+
+.help {
+    color: #555555;
+    font-size: 14px;
+    line-height: 1.5;
+    margin-top: 24px;
+    max-width: 300px;
+}
+
+button.skip {
+    flex: none;
+    margin-top: 14px;
+    padding: 10px;
+    border: none;
+    background: none;
+    color: #666666;
+    font-size: 14px;
+    font-weight: normal;
+    text-decoration: underline;
+}
+</style>
+</head>
+
+<body>
+
+<!-- Shown only inside Instagram's (or Facebook's) built-in browser -->
+<div class="frame" id="openScreen" hidden>
+    <h1>IvyExclusive</h1>
+
+    <div class="question">Open in your browser?</div>
+
+    <div class="buttons">
+        <a class="open-btn" id="openBtn" href="#">OPEN BROWSER</a>
+    </div>
+
+    <p class="help">
+        Nothing happened? Tap the <strong>&#8226;&#8226;&#8226;</strong> menu
+        at the top of the screen, then choose
+        <strong>Open in external browser</strong>.
+    </p>
+
+    <button class="skip" id="skipBtn" type="button">Continue here instead</button>
+</div>
+
+<!-- Normal 18+ screen -->
+<div class="frame" id="ageScreen">
+    <h1>IvyExclusive</h1>
+
+    <div class="question">Are you 18+?</div>
+
+    <div class="buttons">
+        <button onclick="window.location.href='https://t.me/IvyExclusive1'">
+            YES
+        </button>
+
+        <button class="no" onclick="window.location.href='about:blank'">
+            NO
+        </button>
+    </div>
+</div>
+
+<script>
+(function () {
+    var ua = navigator.userAgent || "";
+    var inApp = /Instagram|FBAN|FBAV/i.test(ua);
+    var isAndroid = /Android/i.test(ua);
+    var isIOS = /iPhone|iPad|iPod/i.test(ua);
+
+    // Normal browser: just show the 18+ question
+    if (!inApp || (!isAndroid && !isIOS)) return;
+
+    var openScreen = document.getElementById("openScreen");
+    var ageScreen = document.getElementById("ageScreen");
+    var pageUrl = window.location.href.split("#")[0];
+    var externalUrl;
+
+    if (isAndroid) {
+        // Asks Android to open the page in the default browser
+        externalUrl = "intent://" + pageUrl.replace(/^https?:\/\//, "") +
+            "#Intent;scheme=" + window.location.protocol.replace(":", "") +
+            ";action=android.intent.action.VIEW" +
+            ";category=android.intent.category.BROWSABLE;end";
+    } else {
+        // Asks iOS to open the page in Safari (newer iOS versions)
+        externalUrl = "x-safari-" + pageUrl;
+    }
+
+    document.getElementById("openBtn").href = externalUrl;
+    ageScreen.hidden = true;
+    openScreen.hidden = false;
+
+    document.getElementById("skipBtn").onclick = function () {
+        openScreen.hidden = true;
+        ageScreen.hidden = false;
+    };
+
+    // Try once automatically; the button stays if the phone blocks it
+    setTimeout(function () {
+        window.location.href = externalUrl;
+    }, 400);
+})();
+</script>
+
+</body>
+</html>
