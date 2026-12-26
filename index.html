@@ -4,6 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#ffffff">
 <title>IvyExclusive</title>
 
 <style>
@@ -14,7 +15,7 @@
 }
 
 body {
-    background: #ffffff;
+    background: white;
     font-family: Arial, sans-serif;
     min-height: 100vh;
     display: flex;
@@ -38,13 +39,11 @@ body {
 h1 {
     color: #00aff0;
     font-size: 30px;
-    font-weight: 700;
     margin-bottom: 45px;
-    letter-spacing: -1px;
 }
 
 .question {
-    color: #222222;
+    color: #222;
     font-size: 21px;
     font-weight: 600;
     margin-bottom: 28px;
@@ -67,21 +66,11 @@ button {
     font-size: 16px;
     font-weight: bold;
     cursor: pointer;
-    transition: 0.2s;
-}
-
-button:hover {
-    background: #008fc7;
-    border-color: #008fc7;
 }
 
 button.no {
     background: white;
     color: #00aff0;
-}
-
-button.no:hover {
-    background: #f0faff;
 }
 </style>
 </head>
@@ -90,19 +79,22 @@ button.no:hover {
 
 <div class="frame">
     <h1>IvyExclusive</h1>
-
     <div class="question">Are you 18+?</div>
 
     <div class="buttons">
-        <button onclick="window.location.href='https://t.me/IvyExclusive1'">
-            YES
-        </button>
-
-        <button class="no" onclick="window.location.href='about:blank'">
-            NO
-        </button>
+        <button onclick="goTelegram()">YES</button>
+        <button class="no" onclick="window.close()">NO</button>
     </div>
 </div>
+
+<script>
+function goTelegram() {
+    const telegram = "https://t.me/IvyExclusive1";
+
+    // Open Telegram in a new browser tab
+    window.open(telegram, "_blank", "noopener,noreferrer");
+}
+</script>
 
 </body>
 </html>
